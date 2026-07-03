@@ -1,0 +1,5 @@
+package com.vta.enums;
+
+public enum VehicleType {
+    CAR, BIKE, BUS, TRUCK, AUTO_RICKSHAW, VAN, AMBULANCE, POLICE_VEHICLE, FIRE_TRUCK, BICYCLE, EMERGENCY_VEHICLE, OTHER
+}

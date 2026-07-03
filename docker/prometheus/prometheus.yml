@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'spring-boot-actuator'
+    metrics_path: '/api/management/prometheus'
+    static_configs:
+      - targets: ['backend:8080']
+        labels:
+          application: 'vehicle-traffic-analytics'
+
+  - job_name: 'ai-service'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['ai-service:8000']
+        labels:
+          application: 'ai-service'
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:9187']
+        labels:
+          application: 'postgres'
